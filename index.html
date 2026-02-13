@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>For Remas ❤️</title>
+
+  <style>
+    body {
+      text-align: center;
+      font-family: Arial;
+      background: linear-gradient(to right, #ff758c, #ff7eb3);
+      overflow: hidden;
+      margin: 0;
+      color: white;
+    }
+
+    h1 {
+      margin-top: 30px;
+      font-size: 32px;
+    }
+
+    #countdown {
+      font-size: 18px;
+      margin-bottom: 10px;
+    }
+
+    img {
+      width: 260px;
+      border-radius: 20px;
+      margin-top: 15px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.3);
+    }
+
+    button {
+      padding: 15px 25px;
+      font-size: 18px;
+      margin: 15px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .yes-button {
+      background-color: #28a745;
+      color: white;
+    }
+
+    .no-button {
+      background-color: #dc3545;
+      color: white;
+      position: absolute;
+    }
+
+    .heart {
+      position: fixed;
+      animation: float 5s linear infinite;
+    }
+
+    @keyframes float {
+      from { transform: translateY(100vh); }
+      to { transform: translateY(-10vh); }
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>Remas… do you love me? ❤️</h1>
+<div id="countdown"></div>
+
+<img src="love.jpg">
+<br>
+
+<button class="yes-button" onclick="handleYesClick()">Yes 😍</button>
+<button class="no-button" onclick="moveButton()">No 😢</button>
+
+<audio autoplay loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+// 🔊 Say her name
+function speakLove() {
+  const msg = new SpeechSynthesisUtterance("Remas, I love you");
+  msg.rate = 0.9;
+  msg.pitch = 1;
+  speechSynthesis.speak(msg);
+}
+
+// 🎉 Go to celebration page
+function handleYesClick() {
+  speakLove();
+  setTimeout(() => {
+    window.location.href = "yes_page.html";
+  }, 1500);
+}
+
+// 🏃 No button runs away
+function moveButton() {
+  const button = document.querySelector('.no-button');
+  const x = Math.random() * (window.innerWidth - 100);
+  const y = Math.random() * (window.innerHeight - 50);
+  button.style.left = x + "px";
+  button.style.top = y + "px";
+}
+
+// ❤️ Floating hearts
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = Math.random() * 20 + 15 + "px";
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 5000);
+}
+setInterval(createHeart, 300);
+
+// 🎂 Birthday countdown (25 October)
+function updateCountdown() {
+  const now = new Date();
+  let year = now.getFullYear();
+  const birthday = new Date(year, 9, 25);
+
+  if (now > birthday) birthday.setFullYear(year + 1);
+
+  const diff = birthday - now;
+  const days = Math.floor(diff / (1000*60*60*24));
+  const hours = Math.floor((diff / (1000*60*60)) % 24);
+
+  document.getElementById("countdown").innerHTML =
+    "🎂 Countdown to 25 October: " + days + " days & " + hours + " hours 💕";
+}
+
+setInterval(updateCountdown, 1000);
+updateCountdown();
+
+</script>
+
+</body>
+</html>
